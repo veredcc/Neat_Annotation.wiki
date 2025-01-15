@@ -75,25 +75,25 @@ For organisms with a known genome available in Ensembl, and assuming that the RN
 #### Descriptive Annotation File:
 You can prepare the descriptive annotation file using one of the following alternatives:
 -	**Download from BioMart**: Use the BioMart web server, accessible from [Ensembl](https://www.ensembl.org/) and [Ensembl Genomes](https://ensemblgenomes.org/) websites, to retrieve gene annotation data. Recommended features to download include: Gene stable ID, Gene name, Gene type and Gene description.
--	**Script**: `retrieve_go_annot_ensembl.Rmd`. This script retrieves data from the AnnotationHub server and generates a descriptive annotation file (Annotation.tab) alongside files for GO enrichment analysis.
+-	**Script**: `retrieve_go_annot_ensembl.Rmd`. This script retrieves data from the [AnnotationHub](https://www.bioconductor.org/packages/release/bioc/html/AnnotationHub.html) server and generates a descriptive annotation file (Annotation.tab) alongside files for GO enrichment analysis.
 
 #### Files for GO enrichment analysis:
--	**Script**: `retrieve_go_annot_ensembl.Rmd`. In addition to creating a descriptive annotation file, this script retrieves GO annotations from the AnnotationHub server. It expands the retrieved GO terms to include indirect parental terms using clusterProfiler::buildGOmap, ensuring a comprehensive annotation for enrichment analysis.
+-	**Script**: `retrieve_go_annot_ensembl.Rmd`. In addition to creating a descriptive annotation file, this script retrieves GO annotations from the [AnnotationHub](https://www.bioconductor.org/packages/release/bioc/html/AnnotationHub.html) server. It expands the retrieved GO terms to include indirect parental terms using clusterProfiler::buildGOmap, ensuring a comprehensive annotation for enrichment analysis.
 #### Files for KEGG enrichment analysis:
--	**Script**: `Retrieve_KEGG_annot_ensembl.pl`. This script maps Ensembl IDs to KEGG IDs using data manually downloaded from the KEGG REST API and the UniProt website. It performs direct mapping (via the KEGG REST API) and indirect mapping (via UniProt IDs). The mapping process is refined by comparing gene symbols from KEGG and Ensembl, applying additional rules to ensure accurate associations. Detailed usage instructions are included in the script.
+-	**Script**: `Retrieve_KEGG_annot_ensembl.pl`. This script maps Ensembl IDs to KEGG IDs using data manually downloaded from the [KEGG REST API](https://www.kegg.jp/kegg/rest/keggapi.html) and the [UniProt](https://www.uniprot.org/) website. It performs direct mapping (via the KEGG REST API) and indirect mapping (via UniProt IDs). The mapping process is refined by comparing gene symbols from KEGG and Ensembl, applying additional rules to ensure accurate associations. Detailed usage instructions are included in the script.
 ### Organisms with a known proteome available in Uniprot
 For organisms with a known proteome available in UniProt, and assuming that the proteomics results used UniProt sequences of the same organism as a reference, the following steps outline how to prepare annotation files:
 #### Descriptive Annotation File:
 -	**MaxQuant Results**: In most cases, proteomics results from MaxQuant already include protein annotations.
 -	**Additional Annotations from UniProt**: If more detailed annotations are needed, retrieve them from the [UniProt](https://www.uniprot.org/) website. Use the Advanced Search to specify the organism's taxonomy, customize the columns to select annotations of interest, press "Save" to apply, and then use the "Download" option on the results page.
 #### Files for GO enrichment analysis:
--	**Script**: `retrieve_go_annot_uniprot.Rmd`: This script uses files manually downloaded from the Gene Ontology website to prepare files for GO enrichment analysis. Detailed instructions for its use are included within the script.
+-	**Script**: `retrieve_go_annot_uniprot.Rmd`: This script uses files manually downloaded from the [Gene Ontology](https://geneontology.org/) website to prepare files for GO enrichment analysis. Detailed instructions for its use are included within the script.
 #### Files for KEGG enrichment analysis:
--	**Script**: `Retrieve_KEGG_annot_uniprot.pl`: This script maps UniProt IDs to KEGG IDs using files manually downloaded from the KEGG REST API and the UniProt website. The script relies on mapping between Uniprot and KEGG gene IDs from KEGG REST API and refines the results by comparing gene symbols retrieved from both KEGG and Uniprot. Detailed usage instructions are provided within the script.
+-	**Script**: `Retrieve_KEGG_annot_uniprot.pl`: This script maps UniProt IDs to KEGG IDs using files manually downloaded from the [KEGG REST API](https://www.kegg.jp/kegg/rest/keggapi.html) and the [UniProt](https://www.uniprot.org/) website. The script relies on mapping between Uniprot and KEGG gene IDs from KEGG REST API and refines the results by comparing gene symbols retrieved from both KEGG and Uniprot. Detailed usage instructions are provided within the script.
 ### Organism with a known genome available in NCBI
 For organisms with a known genome available in NCBI, and assuming that the RNA-Seq pipeline aligned the reads to a reference genome from the NCBI Genomes database, the following steps outline how to prepare annotation files. This procedure was developed specifically for newly discovered genomes, where the GTF file may be the most comprehensive resource for the descriptive annotation file, and GO and KEGG annotations need to be generated from scratch. For more established genomes, additional resources in NCBI may provide the necessary information for GO and KEGG annotations.
 #### Descriptive Annotation File:
--	**Scripts**: Use `Extract_annotation_and_mapping_from_RefSeq_gtf.pl` followed by `Construct_integrated_annot_file_from_RefSeq_gtf.pl`. These scripts process NCBI's GTF file, which can be downloaded from the NCBI Genomes database.
+-	**Scripts**: Use `Extract_annotation_and_mapping_from_RefSeq_gtf.pl` followed by `Construct_integrated_annot_file_from_RefSeq_gtf.pl`. These scripts process NCBI's GTF file, which can be downloaded from the NCBI [Genomes](https://www.ncbi.nlm.nih.gov/home/genomes/) database.
 #### Files for GO enrichment analysis
 -	**Trinotate**: Run [Trinotate](https://github.com/Trinotate/Trinotate/wiki) on the organism’s protein sequences from NCBI. Use the gene_ontology columns in the Trinotate result file to prepare the files for GO enrichment analysis. A script to automate this process will be made available at a later stage.
 #### Files for KEGG enrichment analysis
@@ -110,7 +110,7 @@ The Trinotate result file also includes indirect assignments of KEGG and GO term
 #### Files for GO enrichment analysis:
 -	**Script**: A script is not yet available. In principle, the files can be prepared based on the gene_ontology columns of the Trinotate result file.
 #### Files for KEGG enrichment analysis:
--	**Script**: `Retrieve_KEGG_annot_nonmodel_org.pl`: This script processes result files from the KEGG-KAAS web server and additional files downloaded manually from the KEGG REST API. Usage instructions are available within the script.
+-	**Script**: `Retrieve_KEGG_annot_nonmodel_org.pl`: This script processes result files from the [KEGG-KAAS](https://www.genome.jp/kegg/kaas/) web server and additional files downloaded manually from the [KEGG REST API](https://www.kegg.jp/kegg/rest/keggapi.html). Usage instructions are available within the script.
 ## GO expansion
 In the GO tree, GO terms are organized in a hierarchical structure, where more specific child terms are nested under broader parent terms. A well-annotated gene (or protein) may be associated with a specific GO term such as "hexose biosynthetic process," while a less-annotated gene might be linked to a broader term higher in the hierarchy, such as "monosaccharide biosynthetic process" or even "biosynthetic process."
 
@@ -121,6 +121,6 @@ GO annotations from various resources often include only the direct terms explic
 Alongside calculating KEGG enrichment, users may wish to perform additional processing of KEGG annotations to visualize pathway involvement and to summarize gene distribution across pathways. The following script facilitates these tasks:
 #### Script for Processing KEGG Results
 -	**Script**: `create_colored_KEGG_maps_and_summarize_per_path_ensembl.pl`: This script performs two key functions:
-1.	Creates files for upload to the **KEGG Mapper – Color** tool, enabling pathway visualization with color-coded gene or protein expression data.
+1.	Creates files for upload to the [KEGG Mapper – Color](https://www.genome.jp/kegg/mapper/color.html) tool, enabling pathway visualization with color-coded gene or protein expression data.
 2.	Counts the number of genes per pathway for each cluster of co-expressed genes.
 This script considers all pathways, not only those identified as enriched, providing a broader view of pathway involvement.
